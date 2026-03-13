@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PediatricGrowthCurve",
+  "type": "object",
+  "required": ["metadata", "data"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["reference", "measurement", "sex", "ageRange", "measurementUnit", "source"],
+      "properties": {
+        "reference": { "type": "string" },
+        "measurement": {
+          "type": "string",
+          "enum": [
+            "weight-for-age",
+            "length-for-age",
+            "height-for-age",
+            "head-circumference-for-age",
+            "bmi-for-age",
+            "weight-for-length",
+            "weight-for-height"
+          ]
+        },
+        "sex": { "type": "string", "enum": ["male", "female"] },
+        "ageRange": {
+          "type": "object",
+          "required": ["from", "to", "unit"],
+          "properties": {
+            "from": { "type": "number" },
+            "to": { "type": "number" },
+            "unit": { "type": "string", "enum": ["days", "weeks", "months"] }
+          }
+        },
+        "measurementUnit": { "type": "string" },
+        "source": {
+          "type": "object",
+          "required": ["name", "year", "title", "url"],
+          "properties": {
+            "name": { "type": "string" },
+            "year": { "type": "integer" },
+            "title": { "type": "string" },
+            "url": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["age", "l", "m", "s"],
+        "properties": {
+          "age": { "type": "number" },
+          "l": { "type": "number", "description": "Lambda (Box-Cox power)" },
+          "m": { "type": "number", "description": "Mu (median)" },
+          "s": { "type": "number", "description": "Sigma (coefficient of variation)" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+*.tgz
+.env
+.env.*
+coverage/
+.nyc_output/
+*.log
+npm-debug.log*
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

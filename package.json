@@ -1,0 +1,43 @@
+{
+  "name": "pediatric-growth-data",
+  "version": "0.1.0",
+  "description": "Standardized, machine-readable pediatric growth curve reference data (LMS tables) for use in medical software",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "data",
+    "schemas",
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikerubini/pediatric-growth-data.git"
+  },
+  "keywords": [
+    "pediatric",
+    "growth",
+    "charts",
+    "curves",
+    "WHO",
+    "CDC",
+    "LMS",
+    "anthropometry",
+    "percentile",
+    "z-score",
+    "medical",
+    "healthcare"
+  ],
+  "author": "Mike Rubini",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/mikerubini/pediatric-growth-data/issues"
+  },
+  "homepage": "https://github.com/mikerubini/pediatric-growth-data#readme",
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
